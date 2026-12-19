@@ -8,7 +8,7 @@ using namespace __gnu_pbds;
 
 typedef tree<int, null_type, less_equal<int>, rb_tree_tag, tree_order_statistics_node_update> pbds; // find_by_order, order_of_key
 int n,k;
-int Nck(int N) {
+int fen(int N) {
     int r = k;
     int ans = 1;
     for (int i = 0; i < r; i++) {
@@ -27,10 +27,9 @@ void solve()
  {
     s.erase(s.find_by_order(s.order_of_key(a[i])));
     int cnt=s.order_of_key(a[i]);
-    if(cnt>=k)ans +=(Nck(cnt));
+    if(cnt>=k)ans +=(fen(cnt));
  }
  cout<<ans;
-
 }
 signed main()
 {
